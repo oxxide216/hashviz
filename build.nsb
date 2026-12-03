@@ -1,0 +1,9 @@
+cflags = -Wall -Wextra -I.
+ldflags = -lm
+build_dir = build
+
+[hashviz]
+src = cli/**.c
+cflags = $cflags
+ldflags = $ldflags
+incpath = $build_dir
