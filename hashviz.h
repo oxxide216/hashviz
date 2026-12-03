@@ -9,8 +9,8 @@
 #define HV_MAX_COMPLEXITY 1000
 #endif
 
-#ifndef HV_M
-#define HV_M (180753461703409538569955888401376143893374420636291 * 223448862199)
+#ifndef HV_RAND_MAX
+#define HV_RAND_MAX 0x7fffffff
 #endif
 
 #ifdef __cplusplus
@@ -82,7 +82,7 @@ redo:
     case HVInstrKindConst: {
       if (i < 3)
         goto redo;
-      instr.arg = (float) hv_random() / RAND_MAX * 2.0 - 1.0;
+      instr.arg = (float) hv_random() / HV_RAND_MAX * 2.0 - 1.0;
     } break;
 
     case HVInstrKindX:
@@ -174,7 +174,7 @@ static float hv_program_eval(HVProgram *program, float x, float y) {
     case HVInstrKindDiv: {
       --stack_len;
       if (stack[stack_len] == 0.0)
-        stack[stack_len - 1] = (float) rand() / RAND_MAX;
+        stack[stack_len - 1] = (float) hv_random() / HV_RAND_MAX;
       else
         stack[stack_len - 1] = stack[stack_len - 1] / stack[stack_len];
     } break;
@@ -182,7 +182,7 @@ static float hv_program_eval(HVProgram *program, float x, float y) {
     case HVInstrKindMod: {
       --stack_len;
       if (stack[stack_len] == 0.0)
-        stack[stack_len - 1] = (float) rand() / RAND_MAX;
+        stack[stack_len - 1] = (float) hv_random() / HV_RAND_MAX;
       else
         stack[stack_len - 1] = fmodf(stack[stack_len - 1], stack[stack_len]);
     } break;
