@@ -52,11 +52,11 @@ typedef struct {
   unsigned int  len, cap;
 } HVProgram;
 
-static unsigned long int hv_random_seed = 0;
+static unsigned long long int hv_random_seed = 0;
 
 // sdbm hash function
-static unsigned long int hv_hash(unsigned char *value, unsigned int len) {
-  unsigned long int result = 0;
+static unsigned long long int hv_hash(unsigned char *value, unsigned int len) {
+  unsigned long long int result = 0;
 
   for (unsigned int i = 0; i < len; ++i)
     result = value[i] + (result << 6) + (result << 16) - result;
@@ -65,7 +65,7 @@ static unsigned long int hv_hash(unsigned char *value, unsigned int len) {
 }
 
 // Stolen from https://github.com/kraj/musl/blob/kraj/master/src/prng/rand.c
-static unsigned long int hv_random() {
+static unsigned long long int hv_random() {
   hv_random_seed = 6364136223846793005ULL * hv_random_seed + 1;;
   return hv_random_seed >> 33;
 }
