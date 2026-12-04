@@ -7,8 +7,7 @@ This is a very simple single-header library and a CLI tool for visualizing hashe
 hashviz uses [my custom build system](https://github.com/oxxide216/nsb).
 
 ```shell
-cc -o nsb nsb.c
-./nsb
+cc -o hashviz -I. cli/main.c -lm
 ./hashviz
 ```
 
